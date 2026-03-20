@@ -1,0 +1,63 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Getting_Directories
+{
+    
+
+
+    public class ScannedFile
+    {
+        public string Name { get; set; }
+        public string extension { get; set; }
+        public FileType Type { get; set; }
+        public FileInfo fileInfo { get; set; }
+
+
+
+        public enum FileType
+        {
+            Text,
+            Word,
+            PowerPoint,
+            Excel,
+            Pdf,
+            Image,
+            Video,
+            Audio,
+            Archive,
+            Executable,
+            Script,
+            Html,
+            Css,
+            Json,
+            Xml,
+            Csv,
+            Font,
+            Shortcut,
+            Installer,
+            Iso,
+            Other,
+        }
+        public Dictionary<string, FileType> keyValuePairs = new Dictionary<string, FileType>
+        {
+
+        };
+
+
+        public static ScannedFile[] ScanDirectory(string filepath)
+        {
+            foreach (var file in Directory.GetFiles(filepath))
+            {
+                FileInfo fileInfo = new FileInfo(file);
+
+               
+            }
+            return new ScannedFile[1];
+        }
+    }
+}
